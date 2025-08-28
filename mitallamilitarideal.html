@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Ropa Militar Ideal - Calculadora de Tallas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --brand-yellow: #F9DC5C;
+            --brand-green-dark: #4a412a;
+            --page-bg: #FFFFFF;
+        }
+
+        /* --- Animaciones --- */
+        @keyframes title-blink {
+            0% { text-shadow: 0 0 5px var(--brand-yellow), 0 0 15px var(--brand-yellow); opacity: 1; }
+            50% { text-shadow: none; opacity: 0.7; }
+            100% { text-shadow: 0 0 5px var(--brand-yellow), 0 0 15px var(--brand-yellow); opacity: 1; }
+        }
+
+        @keyframes cta-blink {
+            0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; }
+        }
+        
+        /* --- 1. NUEVA ANIMACIÓN PARA TEXTOS --- */
+        @keyframes text-glow {
+            0% { text-shadow: 0 0 2px rgba(249, 220, 92, 0.5); }
+            50% { text-shadow: none; }
+            100% { text-shadow: 0 0 2px rgba(249, 220, 92, 0.5); }
+        }
+
+        body { font-family: 'Roboto', sans-serif; background-color: var(--page-bg); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background-color: var(--brand-green-dark); color: var(--brand-yellow); padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); width: 100%; max-width: 700px; border: 2px solid var(--brand-yellow); }
+        header { display: flex; align-items: center; justify-content: center; text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--brand-yellow); padding-bottom: 20px; }
+        .logo-img { max-width: 110px; margin-right: 30px; }
+        header h1 { font-family: 'Exo 2', sans-serif; color: var(--brand-yellow); margin: 0; font-size: 2.5em; text-transform: uppercase; animation: title-blink 2s infinite; }
+        header p { font-size: 1.2em; color: var(--brand-yellow); font-style: italic; margin-top: -5px; text-transform: uppercase; animation: text-glow 3s infinite; }
+        .header-text { display: flex; flex-direction: column; }
+        
+        .pre-header-message { text-align: center; margin-bottom: 30px; font-style: italic; font-size: 1.1em; padding: 10px; border: 1px dashed var(--brand-yellow); border-radius: 8px; background-color: rgba(0,0,0,0.2); text-transform: uppercase; animation: text-glow 3s infinite; }
+        
+        /* --- 2. NUEVA GUÍA GENERAL DE MEDICIÓN --- */
+        .measurement-guide {
+            padding: 10px 15px;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.1em;
+            border-left: 3px solid var(--brand-yellow);
+        }
+        
+        .section { margin-bottom: 25px; }
+        .section h2, .section h3, label { color: var(--brand-yellow); text-transform: uppercase; animation: text-glow 3s infinite; }
+        .section h2 { font-size: 1.4em; margin-bottom: 10px; }
+        .section h3 { border-bottom: 1px solid var(--brand-yellow); padding-bottom: 5px; margin-top: 20px; font-size: 1.1em; }
+        label { font-size: 1.4em; }
+
+        .input-group { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        input[type="number"], select { width: 100%; padding: 12px; border: 1px solid var(--brand-yellow); border-radius: 5px; font-size: 1em; box-sizing: border-box; background-color: rgba(0,0,0,0.2); color: var(--brand-yellow); transition: all 0.3s ease; }
+        input[type="number"]:focus, select:focus { outline: none; box-shadow: 0 0 10px rgba(249, 220, 92, 0.7); border-color: white; }
+        ::placeholder { color: var(--brand-yellow); opacity: 0.6; }
+        .info-icon { cursor: pointer; font-size: 1.5em; font-weight: bold; }
+        
+        .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.85); padding-top: 40px; }
+        .modal-content { background-color: var(--brand-green-dark); color: var(--brand-yellow); margin: 2% auto; padding: 25px; border: 1px solid var(--brand-yellow); width: 90%; max-width: 750px; border-radius: 10px; text-align: center; max-height: 85vh; overflow-y: auto; }
+        .modal-content img { max-width: 100%; height: auto; margin-top: 15px; border-radius: 5px; }
+        .close { color: #ccc; float: right; font-size: 32px; font-weight: bold; }
+        .close:hover, .close:focus { color: white; text-decoration: none; cursor: pointer; }
+        
+        button { background-color: var(--brand-yellow); color: var(--brand-green-dark); padding: 15px 25px; border: none; border-radius: 8px; cursor: pointer; font-size: 1.3em; font-weight: bold; width: 100%; transition: all 0.3s ease; text-transform: uppercase; }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 15px rgba(249, 220, 92, 0.5); }
+        
+        #results { margin-top: 30px; padding: 20px; background-color: rgba(0,0,0,0.2); border-left: 5px solid var(--brand-yellow); border-radius: 5px; }
+        #results h2 { margin-top: 0; }
+        .call-to-action { animation: cta-blink 1.8s infinite; font-weight: bold; margin-top: 25px; padding: 15px; border: 2px solid var(--brand-yellow); border-radius: 8px; text-align: center; background-color: rgba(0,0,0,0.2); font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="imagenes/logotipo.jpg" alt="Máxima Protección Logo" class="logo-img">
+        <div class="header-text">
+            <h1>MI ROPA MILITAR IDEAL</h1>
+            <p>"EL UNIFORME QUE TE PERMITIRÁ ESTAR ECHEGOYEN"</p>
+        </div>
+    </header>
+
+    <div class="pre-header-message">
+        <p>¿CANSADO DE UNIFORMES QUE NO TE QUEDAN BIEN? <br><strong>INVIERTE EN TU COMODIDAD, NO EN ARREGLOS.</strong> TU TALLA PERFECTA ESTÁ A UN CLIC.</p>
+    </div>
+
+    <form name="calculadora-tallas" netlify>
+        <div class="section">
+            <label>1. GÉNERO:</label>
+            <select id="gender" name="genero">
+                <option value="hombre">HOMBRE</option>
+                <option value="mujer">MUJER</option>
+            </select>
+        </div>
+
+        <div class="section">
+            <h2>2. MEDIDAS QUE TIENE MI UNIFORME:</h2>
+            <!-- CAMBIO: NUEVA GUÍA GENERAL DE MEDICIÓN -->
+            <div class="measurement-guide">
+                <p><strong>¿CÓMO SE MIDE?</strong> EXTIENDE TU PRENDA SOBRE UNA SUPERFICIE PLANA. LUEGO, HAZ CLIC EN EL ÍCONO <strong>(?)</strong> DE CADA MEDIDA PARA VER LA GUÍA VISUAL.</p>
+            </div>
+            <h3>A. MEDIDAS DE LA POLACA/PRENDA SUPERIOR (EN CM)</h3>
+            <div class="input-group"><input type="number" id="anchoHombro" name="ancho_hombro" placeholder="ANCHO DE HOMBRO"><span class="info-icon" onclick="showModal('modalHombro')">?</span></div>
+            <div class="input-group"><input type="number" id="anchoPecho" name="ancho_pecho" placeholder="ANCHO DE PECHO/BUSTO"><span class="info-icon" onclick="showModal('modalPecho')">?</span></div>
+            <div class="input-group"><input type="number" id="largoManga" name="largo_manga" placeholder="LARGO DE MANGA"><span class="info-icon" onclick="showModal('modalManga')">?</span></div>
+            <h3>B. MEDIDAS DEL PANTALÓN (EN CM)</h3>
+            <div class="input-group"><input type="number" id="anchoCintura" name="ancho_cintura" placeholder="ANCHO DE CINTURA"><span class="info-icon" onclick="showModal('modalCintura')">?</span></div>
+            <div class="input-group"><input type="number" id="anchoCadera" name="ancho_cadera" placeholder="ANCHO DE CADERA"><span class="info-icon" onclick="showModal('modalCadera')">?</span></div>
+            <div class="input-group"><input type="number" id="largoEntrepierna" name="largo_entrepierna" placeholder="LARGO DE ENTREPIERNA"><span class="info-icon" onclick="showModal('modalEntrepierna')">?</span></div>
+            <div class="input-group"><input type="number" id="largoTotal" name="largo_total" placeholder="LARGO TOTAL DEL PANTALÓN"><span class="info-icon" onclick="showModal('modalLargoTotal')">?</span></div>
+            <h3>C. MEDIDAS PARA LA GORRA (EN CM)</h3>
+            <div class="input-group"><input type="number" id="perimetroCabeza" name="perimetro_cabeza" placeholder="CONTORNO DE SU CABEZA"><span class="info-icon" onclick="showModal('modalGorra')">?</span></div>
+        </div>
+        <button type="submit">CALCULAR MI TALLA IDEAL</button>
+    </form>
+
+    <div id="results" style="display:none;">
+        <h2>3. LA TALLA IDEAL QUE TENEMOS PARA TI, ES:</h2>
+        <div id="result-content"></div>
+    </div>
+</div>
+
+<!-- CAMBIO: LOS NOMBRES DE IMÁGENES AHORA SON .JPG -->
+<div id="modalHombro" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalHombro')">&times;</span><h3>CÓMO MEDIR EL ANCHO DE HOMBRO</h3><p>MIDA EN LÍNEA RECTA DESDE LA COSTURA DE UN HOMBRO HASTA LA COSTURA DEL OTRO.</p><img src="imagenes/hombro.jpg" alt="Guía para medir hombro"></div></div>
+<div id="modalPecho" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalPecho')">&times;</span><h3>CÓMO MEDIR EL ANCHO DE PECHO/BUSTO</h3><p>MIDA DE SISA A SISA (AXILA A AXILA).</p><img src="imagenes/pecho.jpg" alt="Guía para medir pecho"></div></div>
+<div id="modalManga" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalManga')">&times;</span><h3>CÓMO MEDIR EL LARGO DE MANGA</h3><p>MIDA DESDE LA COSTURA SUPERIOR DEL HOMBRO HASTA EL FINAL DEL PUÑO.</p><img src="imagenes/manga.jpg" alt="Guía para medir manga"></div></div>
+<div id="modalCintura" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalCintura')">&times;</span><h3>CÓMO MEDIR EL ANCHO DE CINTURA</h3><p>MIDA EN LÍNEA RECTA EL ANCHO DE LA PRETINA DE UN EXTREMO AL OTRO.</p><img src="imagenes/cintura.jpg" alt="Guía para medir cintura"></div></div>
+<div id="modalCadera" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalCadera')">&times;</span><h3>CÓMO MEDIR EL ANCHO DE CADERA</h3><p>MIDA EN LÍNEA RECTA DE UN EXTREMO AL OTRO A LA ALTURA DE LA BASE DE LA BRAGUETA.</p><img src="imagenes/cadera.jpg" alt="Guía para medir cadera"></div></div>
+<div id="modalEntrepierna" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalEntrepierna')">&times;</span><h3>CÓMO MEDIR EL LARGO DE ENTREPIERNA</h3><p>MIDA DESDE LA COSTURA DE LA ENTREPIERNA HASTA EL BORDE INFERIOR POR LA COSTURA INTERNA.</p><img src="imagenes/entrepierna.jpg" alt="Guía para medir entrepierna"></div></div>
+<div id="modalLargoTotal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalLargoTotal')">&times;</span><h3>CÓMO MEDIR EL LARGO TOTAL</h3><p>MIDA POR EL COSTADO EXTERIOR, DESDE EL BORDE SUPERIOR DE LA PRETINA HASTA ABAJO.</p><img src="imagenes/largo_total.jpg" alt="Guía para medir largo total"></div></div>
+<div id="modalGorra" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('modalGorra')">&times;</span><h3>CÓMO MEDIR EL CONTORNO DE CABEZA</h3><p>USE UNA CINTA MÉTRICA Y RODÉELA POR SU CABEZA PASANDO POR ENCIMA DE LAS CEJAS.</p><img src="imagenes/gorra.jpg" alt="Guía para medir cabeza"></div></div>
+
+<script>
+    // El JavaScript no requiere cambios, la lógica sigue siendo robusta y funcional.
+    const form = document.querySelector('form[name="calculadora-tallas"]');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        calculateSize();
+        const formData = new FormData(form);
+        fetch('/', {
+            method: 'POST',
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(formData).toString()
+        }).then(() => console.log("Formulario enviado a la base de datos de Netlify con éxito."))
+          .catch((error) => console.error(error));
+    });
+    const tallasPrenda = {
+        hombre: { polaca: { XS: { hombro: 45, pecho: 53, manga: 58.0 }, S:  { hombro: 47, pecho: 56, manga: 59.5 }, M:  { hombro: 49, pecho: 59, manga: 61.0 }, L:  { hombro: 51, pecho: 62, manga: 62.5 }, XL: { hombro: 53, pecho: 65, manga: 64.0 } }, pantalon: { XS: { cintura: 39, cadera: 50, entrepierna: 75, largoTotal: 100 }, S:  { cintura: 42, cadera: 53, entrepierna: 77, largoTotal: 103 }, M:  { cintura: 45, cadera: 56, entrepierna: 79, largoTotal: 106 }, L:  { cintura: 48, cadera: 59, entrepierna: 81, largoTotal: 109 }, XL: { cintura: 51, cadera: 62, entrepierna: 83, largoTotal: 112 } } },
+        mujer: { polaca: { XS: { hombro: 41, busto: 49, manga: 55.0 }, S:  { hombro: 43, busto: 52, manga: 56.5 }, M:  { hombro: 45, busto: 55, manga: 58.0 }, L:  { hombro: 47, busto: 58, manga: 59.5 }, XL: { hombro: 49, busto: 61, manga: 61.0 } }, pantalon: { XS: { cintura: 36, cadera: 47, entrepierna: 72, largoTotal: 98  }, S:  { cintura: 39, cadera: 50, entrepierna: 74, largoTotal: 101 }, M:  { cintura: 42, cadera: 53, entrepierna: 76, largoTotal: 104 }, L:  { cintura: 45, cadera: 56, entrepierna: 78, largoTotal: 107 }, XL: { cintura: 48, cadera: 59, entrepierna: 80, largoTotal: 110 } } },
+        gorra: { XS: { perimetro: [52.0, 53.5] }, S:  { perimetro: [54.0, 55.5] }, M:  { perimetro: [56.0, 57.5] }, L:  { perimetro: [58.0, 59.5] }, XL: { perimetro: [60.0, 61.5] } }
+    };
+    function findClosestSize(medidaUsuario, tallasPrenda, prenda, medidaClave) { let mejorTalla = 'No Ajuste'; let menorDiferencia = Infinity; for (const talla in tallasPrenda[prenda]) { const medidaPrenda = (medidaClave === 'pecho' && tallasPrenda[prenda][talla].busto) ? tallasPrenda[prenda][talla].busto : tallasPrenda[prenda][talla][medidaClave]; const diferencia = Math.abs(medidaUsuario - medidaPrenda); if (diferencia < menorDiferencia) { menorDiferencia = diferencia; mejorTalla = talla.toUpperCase(); } } if (menorDiferencia > 5) { return 'No Ajuste'; } return mejorTalla; }
+    function findGorraSize(perimetroUsuario, tallasGorra) { for (const talla in tallasGorra) { if (perimetroUsuario >= tallasGorra[talla].perimetro[0] && perimetroUsuario <= tallasGorra[talla].perimetro[1]) { return talla.toUpperCase(); } } return 'No Ajuste'; }
+    function calculateSize() { const gender = document.getElementById('gender').value; const anchoHombro = parseFloat(document.getElementById('anchoHombro').value); const anchoPecho = parseFloat(document.getElementById('anchoPecho').value); const anchoCintura = parseFloat(document.getElementById('anchoCintura').value); const anchoCadera = parseFloat(document.getElementById('anchoCadera').value); const perimetroCabeza = parseFloat(document.getElementById('perimetroCabeza').value); let resultsHTML = ''; let polacaSize = 'NO INGRESÓ MEDIDAS'; let pantalonSize = 'NO INGRESÓ MEDIDAS'; let gorraSize = 'NO INGRESÓ MEDIDA'; const tallasUsuario = tallasPrenda[gender]; const tallasOrden = ['XS', 'S', 'M', 'L', 'XL']; if (!isNaN(anchoHombro) && !isNaN(anchoPecho)) { const medidaClavePolaca = gender === 'hombre' ? 'pecho' : 'busto'; const tallaPorHombro = findClosestSize(anchoHombro, tallasUsuario, 'polaca', 'hombro'); const tallaPorPecho = findClosestSize(anchoPecho, tallasUsuario, 'polaca', medidaClavePolaca); if (tallaPorHombro !== 'No Ajuste' && tallaPorPecho !== 'No Ajuste') { if (tallasOrden.indexOf(tallaPorHombro) > tallasOrden.indexOf(tallaPorPecho)) { polacaSize = tallaPorHombro; } else { polacaSize = tallaPorPecho; } } else { polacaSize = 'NO AJUSTE'; } } if (!isNaN(anchoCintura) && !isNaN(anchoCadera)) { const tallaPorCintura = findClosestSize(anchoCintura, tallasUsuario, 'pantalon', 'cintura'); const tallaPorCadera = findClosestSize(anchoCadera, tallasUsuario, 'pantalon', 'cadera'); if (tallaPorCintura !== 'No Ajuste' && tallaPorCadera !== 'No Ajuste') { if (tallasOrden.indexOf(tallaPorCintura) > tallasOrden.indexOf(tallaPorCadera)) { pantalonSize = tallaPorCintura; } else { pantalonSize = tallaPorCadera; } } else { pantalonSize = 'NO AJUSTE'; } } if (!isNaN(perimetroCabeza)) { gorraSize = findGorraSize(perimetroCabeza, tallasPrenda.gorra); } resultsHTML += `<p><strong>POLACA:</strong> TALLA RECOMENDADA: <strong>${polacaSize}</strong></p>`; resultsHTML += `<p><strong>PANTALÓN:</strong> TALLA RECOMENDADA: <strong>${pantalonSize}</strong></p>`; resultsHTML += `<p><strong>GORRA:</strong> TALLA RECOMENDADA: <strong>${gorraSize}</strong></p>`; resultsHTML += "<hr style='border-color: var(--brand-yellow); opacity: 0.5;'>"; const callToActionHTML = `<div class="call-to-action"><p>TOMA CONTACTO CON TU TIENDA ONLINE "MÀXIMA PROTECCIÒN", AL WHATSAPP +51-920213541</p></div>`; if (polacaSize.includes('NO') || pantalonSize.includes('NO')) { if(polacaSize === 'NO AJUSTE' || pantalonSize === 'NO AJUSTE') { resultsHTML += "<p>❌ <strong>RECOMENDACIÓN GENERAL:</strong> UNA O MÁS DE SUS MEDIDAS NO COINCIDEN CON NUESTRO TALLAJE ESTÁNDAR. ES PROBABLE QUE REQUIERA <strong>AJUSTES DE SASTRERÍA</strong> O UNA TALLA ESPECIAL.</p>"; } else { resultsHTML += "<p>POR FAVOR, INGRESE LAS MEDIDAS DE POLACA Y PANTALÓN PARA UNA RECOMENDACIÓN COMPLETA DEL UNIFORME.</p>"; } } else { if (polacaSize === pantalonSize) { resultsHTML += "<p>✅ <strong>RECOMENDACIÓN GENERAL:</strong> ¡AJUSTE IDEAL! SUS MEDIDAS CORRESPONDEN A UN <strong>PAQUETE DE TALLA " + polacaSize + "</strong>.</p>"; resultsHTML += callToActionHTML; } else { resultsHTML += "<p>⚠️ <strong>RECOMENDACIÓN GENERAL:</strong> SUS PROPORCIONES SUGIEREN UN MEJOR AJUSTE CON <strong>TALLAS DIFERENTES</strong>. RECOMENDAMOS ADQUIRIR LAS PRENDAS POR SEPARADO: <strong>POLACA TALLA " + polacaSize + "</strong> Y <strong>PANTALÓN TALLA " + pantalonSize + "</strong>.</p>"; resultsHTML += callToActionHTML; } } document.getElementById('result-content').innerHTML = resultsHTML; document.getElementById('results').style.display = 'block'; }
+    function showModal(modalId) { document.getElementById(modalId).style.display = "block"; }
+    function closeModal(modalId) { document.getElementById(modalId).style.display = "none"; }
+    window.onclick = function(event) { if (event.target.classList.contains('modal')) { event.target.style.display = "none"; } }
+</script>
+
+</body>
+</html>```
+
+---
+
